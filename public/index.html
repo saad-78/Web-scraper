@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kanoon Case Finder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Kanoon Case Finder</h1>
+      <p>Search and retrieve new High Court & Supreme Court case links from Indian Kanoon</p>
+    </header>
+
+    <main class="card">
+      <form id="search-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group form-group--primary">
+            <label for="query">Search Query</label>
+            <input
+              type="text"
+              id="query"
+              name="query"
+              placeholder='e.g. "anticipatory bail", "criminal appeal", "writ petition"'
+              autocomplete="off"
+            />
+            <span class="error-message" id="query-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="limit">Number of Links</label>
+            <input
+              type="number"
+              id="limit"
+              name="limit"
+              min="1"
+              max="100"
+              value="10"
+            />
+            <span class="helper-text">Max 100 per request</span>
+            <span class="error-message" id="limit-error"></span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submit-btn">
+          <span class="btn-text">Search Cases</span>
+          <span class="spinner" id="spinner" hidden></span>
+        </button>
+      </form>
+    </main>
+
+    <section class="card results-card" id="results-section" hidden>
+      <div class="results-header">
+        <h2>Results</h2>
+        <div class="badges" id="badges"></div>
+      </div>
+
+      <div class="status-message" id="status-message"></div>
+
+      <ul class="results-list" id="results-list"></ul>
+    </section>
+
+    <footer class="footer">
+      <span>Backend API: <span id="backend-status">online</span></span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
