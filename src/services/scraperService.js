@@ -99,13 +99,15 @@ function extractCourtFromText(text) {
 }
 
 /**
- * Fetch and aggregate SC/HC cases across multiple pages until
- * we have at least `limit` unique docs or run out of pages.
+ * Fetch and aggregate SC/HC cases across multiple pages.
+ * We use `limit` as a target for how many unique docs to collect.
  */
 export async function fetchCasesForQuery(query, limit) {
   const aggregated = new Map();
   let pageNum = 0;
-  const maxPages = 5; // safety cap so we don't hammer the site
+
+  // Dynamic pages based on requested limit (~10 results per page).
+  const maxPages = Math.ceil(limit / 10) + 5; // small buffer
 
   while (aggregated.size < limit && pageNum < maxPages) {
     const url = buildSearchUrl(query, pageNum);
